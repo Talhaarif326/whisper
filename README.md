@@ -1,207 +1,56 @@
-<div align="center">
+# Whisper
 
-# 🌙 Whisper
+Whisper is a Flutter messaging app with Firebase authentication, contact browsing, and real-time one-to-one conversations.
 
-### A modern Flutter chat app with Firebase-powered communication and polished UX
+[![Flutter](https://img.shields.io/badge/Flutter-Dart-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
+[![BLoC](https://img.shields.io/badge/State-flutter__bloc-5C3EE8?style=flat-square)](https://bloclibrary.dev)
+[![Firebase](https://img.shields.io/badge/Backend-Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)](https://firebase.google.com/)
 
-[![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
-[![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
-[![Bloc](https://img.shields.io/badge/State%20Management-BLoC-5C3EE8?style=for-the-badge)](https://bloclibrary.dev)
-[![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com)
+<p align="center">
+  <img src="lib/core/app_images/ChatAppLogo2.png" alt="Whisper app logo" width="140">
+</p>
 
-<table>
-  <tr>
-    <td align="center" bgcolor="#3F72AF">
-      <img src="lib/core/app_images/ChatAppLogo2.png" alt="Whisper logo" width="180" />
-    </td>
-  </tr>
-</table>
+## Features
 
-</div>
+- Email and password sign-up, login, and password recovery through Firebase Authentication.
+- Onboarding and splash flows, contact browsing, and direct messaging backed by Cloud Firestore.
+- BLoC-based state management with data, domain, and presentation layers.
+- Profile/settings screens, light and dark themes, and Firebase notification helpers.
 
-> Whisper is a sleek messaging experience designed for secure onboarding, real-time chat, and a clean mobile-first user interface.
+## Tech stack
 
----
+Flutter and Dart, `flutter_bloc`, Firebase Authentication, Cloud Firestore, and Firebase Cloud Messaging.
 
-## ✨ App Overview
+## Getting started
 
-Whisper is a chat application built with Flutter and Firebase, combining elegant UI design with a scalable clean-architecture structure. The app is focused on essential user flows such as onboarding, authentication, contact browsing, direct messaging, and profile management.
+### Requirements
 
-### Core user journey
+- Flutter SDK and a configured Android or iOS development environment.
+- A Firebase project with the app's required services enabled.
 
-```mermaid
-flowchart LR
-    A[Landing / Splash] --> B[Onboarding]
-    B --> C[Sign Up / Login]
-    C --> D[Contacts]
-    D --> E[Chat Screen]
-    E --> F[Profile / Settings]
-```
-
-### High-level architecture
-
-```mermaid
-flowchart TD
-    UI[Flutter UI Layer] --> BLoC[BLoC State Management]
-    BLoC --> Repo[Repository Layer]
-    Repo --> DS[Remote Data Sources]
-    DS --> FB[Firebase Auth / Firestore / Realtime DB]
-```
-
----
-
-## 🎯 Key Features
-
-<table>
-  <tr>
-    <td align="center"><strong>🔐 Auth</strong><br/>Firebase login and signup</td>
-    <td align="center"><strong>🧩 Onboarding</strong><br/>Smooth introduction flow</td>
-    <td align="center"><strong>📇 Contacts</strong><br/>User selection and listing</td>
-  </tr>
-  <tr>
-    <td align="center"><strong>💬 Messaging</strong><br/>Direct chat interface</td>
-    <td align="center"><strong>⚙️ Settings</strong><br/>Profile and preferences</td>
-    <td align="center"><strong>🔔 Notifications</strong><br/>FCM-ready helper integration</td>
-  </tr>
-</table>
-
-- Firebase Authentication for secure sign-up and login
-- Responsive onboarding flow with polished visuals
-- Contact-focused chat experience
-- Clean architecture separation between UI, data, and domain logic
-- Modern mobile-first design with soft color styling and card-based layout
-
----
-
-## 🛠️ Tech Stack
-
-| Layer | Technology |
-|---|---|
-| App Framework | Flutter |
-| Language | Dart |
-| State Management | flutter_bloc |
-| Architecture | Clean Architecture |
-| Backend | Firebase Auth, Firestore, Realtime Database |
-| API / Messaging | Firebase Cloud Messaging |
-| Data Pattern | Repository + Remote Data Source |
-
----
-
-## 🧱 Project Structure
-
-```text
-lib/
-├── core/
-│   ├── app_colors/
-│   ├── app_images/
-│   ├── app_routes/
-│   ├── constants/
-│   ├── failures/
-│   ├── fcm_auth_helper/
-│   ├── notification/
-│   └── widgets/
-├── features/
-│   ├── spash/
-│   ├── onboarding/
-│   ├── login/
-│   ├── sign_up/
-│   ├── forgot/
-│   ├── contacts/
-│   ├── chat/
-│   ├── setting/
-│   └── presentation/
-├── firebase_options.dart
-├── main.dart
-├── barrel.dart
-└── ...
-```
-
-Each feature is organized into separate layers to keep the app easy to extend and maintain.
-
----
-
-## 📱 Screen Experience
-
-### Splash and onboarding
-A branded splash screen introduces the app, followed by a guided onboarding experience with a clean, app-focused layout.
-
-### Authentication
-Users can:
-
-- create an account
-- log in with email and password
-- recover an account through a forgot-password flow
-
-### Contacts and messaging
-Authenticated users can browse contacts, open conversations, and send direct messages through a simple chat view.
-
-### Profile and settings
-The settings area supports profile visibility, personalization, theme preference, and log out actions.
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- [Flutter SDK](https://docs.flutter.dev/get-started/install)
-- [Firebase project](https://firebase.google.com/)
-- Android Studio / VS Code / Xcode for running the app
-
-### Install dependencies
+### Install and configure
 
 ```bash
 git clone https://github.com/Talhaarif326/whisper.git
 cd whisper
 flutter pub get
-```
-
-### Firebase setup
-
-1. Create a Firebase project in the Firebase console.
-2. Add the Android and/or iOS app to that project.
-3. Download and add the required config files:
-   - `google-services.json` for Android
-   - `GoogleService-Info.plist` for iOS
-4. Configure Firebase for Flutter:
-
-```bash
 flutterfire configure
 ```
 
-5. Enable the required Firebase services:
-   - Firebase Authentication
-   - Firestore or Realtime Database
-   - Firebase Cloud Messaging (if notifications are used)
+Configure the Android and/or iOS app in your Firebase project. Enable Email/Password sign-in and Cloud Firestore; configure Firebase Cloud Messaging if you want to use notifications. `flutterfire configure` generates platform-specific Firebase options for your project.
 
-### Run the app
+### Run
 
 ```bash
 flutter run
 ```
 
----
+## Project structure
 
-## 🔍 Notes
+```text
+lib/
+├── core/      # Shared routes, themes, widgets, and notifications
+└── features/  # Authentication, onboarding, contacts, chat, and settings
+```
 
-- This project is built as a mobile-first chat application with a clean architecture foundation.
-- `firebase_options.dart` is generated by FlutterFire and should reflect your project configuration.
-- Notification features require proper Firebase Cloud Messaging setup for the target platform.
-
----
-
-## 👤 Author
-
-**Talha Arif**
-
----
-
-## 📄 License
-
-This project is currently unlicensed.
-
-<div align="center">
-
-<sub>Built with 💙 in Flutter</sub>
-
-</div>
+Firebase configuration and notification delivery depend on the Firebase project and platform setup. Do not include private service-account credentials in the Flutter app.
